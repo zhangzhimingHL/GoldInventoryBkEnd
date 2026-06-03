@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gold.goldinventory.mapper.GoldInventorySummaryMapper">
+
+    <!--
+       核心逻辑：
+       1. id="summary_id" 是主键。
+       2. association 标签用来处理“一对一”关联，把查出来的产品信息塞进 goldSpec 属性里。
+    -->
+    <resultMap id="InventoryWithSpecMap" type="GoldInventorySummary">
+
+        <!-- 映射库存表字段 -->
+        <id column="summary_id" property="summaryId" />
+        <result column="total_weight" property="totalWeight" />
+        <result column="total_pieces" property="totalPieces" />
+        <result column="last_trade_time" property="lastTradeTime" />
+
+        <!-- 映射关联的产品信息 (自动驼峰开启，所以 product_name 会自动对应 productName) -->
+        <association property="goldSpec" javaType="GoldSpec">
+            <id column="spec_id" property="specId" />
+            <result column="product_name" property="productName" />
+            <result column="product_type" property="productType" />
+            <result column="pure_gold_rate" property="pureGoldRate" />
+            <result column="market_price" property="marketPrice" />
+        </association>
+    </resultMap>
+
+    <!-- 编写 SQL 联表查询 -->
+    <select id="selectInventoryWithSpec" resultMap="InventoryWithSpecMap">
+        SELECT
+        s.summary_id,
+        s.total_weight,
+        s.total_pieces,
+        s.last_trade_time,
+        g.spec_id,
+        g.product_name,
+        g.product_type,
+        g.pure_gold_rate,
+        g.market_price
+        FROM
+        gold_inventory_summary s
+        LEFT JOIN
+        gold_spec g ON s.spec_id = g.spec_id
+    </select>
+
+</mapper>

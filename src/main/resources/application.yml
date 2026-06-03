@@ -1,0 +1,15 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 👉 就在url最后加了 &allowPublicKeyRetrieval=true 这一段
+    url: jdbc:mysql://localhost:3306/gold_inventory?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root     # 保持不变
+    password: 123456  # 👉 改成你自己的MySQL密码！！！
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  type-aliases-package: com.gold.goldinventory.entity
